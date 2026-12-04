@@ -51,8 +51,29 @@ function showLogin(message='') {
     const fd = new FormData(e.currentTarget);
     const username = String(fd.get('username')).trim();
     const password = String(fd.get('password'));
-    const { data, error } = await supabase.auth.signInWithPassword({ email: usernameEmail(username), password });
-    if (error) return showLogin('Login ýa-da parol nädogry, ýa-da hasap işjeň däl.');
+    let data, error;
+    if (username.includes('@')) {
+      ({ data, error } = await supabase.auth.signInWithPassword({ email: username.toLowerCase(), password }));
+    } else {
+      try {
+        const response = await fetch('/.netlify/functions/student-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.session) return showLogin(result.error || 'Login ýa-da parol nädogry, ýa-da hasap işjeň däl.');
+        const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+          access_token: result.session.access_token,
+          refresh_token: result.session.refresh_token
+        });
+        data = sessionData;
+        error = sessionError;
+      } catch {
+        return showLogin('Serwer bilen baglanyşyk ýok. Birazdan gaýtadan synanyşyň.');
+      }
+    }
+    if (error || !data?.user) return showLogin('Login ýa-da parol nädogry, ýa-da hasap işjeň däl.');
     await loadProfile(data.user);
   });
 }
