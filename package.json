@@ -1,0 +1,18 @@
+{
+  "name": "pocket-option-academy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "livekit-client": "^2.9.6",
+    "livekit-server-sdk": "^2.9.6"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
