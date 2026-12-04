@@ -14,7 +14,7 @@ let currentProfile = null;
 let liveRoom = null;
 
 const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const usernameEmail = username => `${username.trim().toLowerCase()}@${CONFIG.academyDomain}`;
+const usernameEmail = username => { const value = username.trim().toLowerCase(); return value.includes('@') ? value : `${value}@${CONFIG.academyDomain}`; };
 const initials = name => (name || 'PO').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 
 function shell(content) {
@@ -37,9 +37,9 @@ function showLogin(message='') {
       <div class="hero-stats"><div><b>05</b><small>Okuwçy ýeri</small></div><div><b>LIVE</b><small>Göni sapak</small></div><div><b>DEMO</b><small>Diňe türgenleşik</small></div></div>
       <div class="chart-art"><div class="chart-label">ACADEMY · LEARNING MODE</div><div class="candles">${Array.from({length:22},(_,i)=>`<i style="height:${20+((i*37)%85)}px;--n:${i}"></i>`).join('')}</div><div class="chart-line"></div></div>
     </section>
-    <section class="login-card"><div class="card-symbol">✦</div><div class="eyebrow">HOŞ GELDIŇIZ</div><h2>Hasabyňa gir</h2><p class="muted">Mugallymyň beren login we parolyny giriziň.</p>
+    <section class="login-card"><div class="card-symbol">✦</div><div class="eyebrow">HOŞ GELDIŇIZ</div><h2>Hasabyňa gir</h2><p class="muted">Login adyňyzy ýa-da email salgyňyzy we parolyňyzy giriziň.</p>
       ${message ? `<div class="notice error">${esc(message)}</div>` : ''}
-      <form id="login-form"><label>LOGIN ADY</label><input name="username" autocomplete="username" placeholder="Mysal: okuwçy1" required />
+      <form id="login-form"><label>LOGIN ADY</label><input name="username" autocomplete="username" placeholder="admin ýa-da email salgy" required />
       <label>PAROL</label><input name="password" type="password" autocomplete="current-password" placeholder="Parolyňyzy giriziň" required />
       <button class="btn primary full" type="submit">Ulgama gir <span>→</span></button></form>
       <div class="secure-note">♢ Şahsy we goragly okuw meýdançasy</div>
